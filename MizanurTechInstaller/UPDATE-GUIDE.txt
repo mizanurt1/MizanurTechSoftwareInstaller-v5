@@ -1,0 +1,83 @@
+মিজানুর টেক ইন্সটলার - ব্যবহার গাইড
+===================================
+
+ক) একবারের কাজ
+---------------
+০. আগে mizan-installer-admin ফোল্ডারের README অনুযায়ী অ্যাডমিন সাইট চালু করুন।
+   তারপর MainForm.cs এর শুরুতে ConfigUrls এ আপনার API লিংক যোগ করুন (API ব্যবহার করলে)।
+   (নিচের ১-২ এর বদলে অ্যাডমিন প্যানেল থেকে লিংক বসিয়ে "সেভ করুন" চাপলেই হবে।)
+1. config.json খুলে লিংকগুলো বসান (এখন ফাঁকা):
+   banner -> links          : YouTube, Facebook, WhatsApp, ওয়েবসাইট
+   software -> reviewVideo  : ওই সফটওয়্যারের রিভিউ ভিডিও
+   software -> driveLink    : ওই সফটওয়্যারের গুগল ড্রাইভ
+2. config.json ফাইলটি GitHub repo "mizan-software" এর main branch এর মূল ফোল্ডারে আপলোড করুন।
+   (manifest.json মুছবেন না। পুরনো ইন্সটলার যাদের আছে তারা ওটাই পড়ে।)
+3. ঐচ্ছিক: github/.github ফোল্ডারটি repo তে রাখলে config.json এ ভুল হলে GitHub লাল চিহ্ন দেখাবে।
+4. Visual Studio তে MizanurTechInstaller.sln খুলে "Release" দিয়ে Build করুন।
+   bin\Release\Mizanur Tech Software Installer.exe  -> এটিই কাস্টমারকে দিন।
+5. Google Drive এর শেয়ার অবশ্যই "Anyone with the link - Viewer" রাখুন।
+
+খ) নতুন ভার্সন দেওয়া
+----------------------
+1. GitHub -> Releases -> Draft a new release -> ফাইল আপলোড।
+2. config.json এ ওই সফটওয়্যারের version, url, sha256 বদলে Commit করুন।
+   sha256: Release পেজে ফাইলের পাশে "sha256:..." লেখাটি কপি করলেই হবে।
+৩. কাস্টমার "রিফ্রেশ" চাপলে বা ইন্সটলার আবার খুললে "আপডেট" দেখাবে (১-৫ মিনিট দেরি হতে পারে)।
+
+গ) নতুন সফটওয়্যার যোগ
+------------------------
+software তালিকায় একটি নতুন ব্লক যোগ করুন:
+{
+  "name": "Mizan Hisab",            ইন্সটল হওয়া exe এর নামের সাথে মিল রাখুন (নাহলে exeName দিন)
+  "description": "হিসাব রাখার সফটওয়্যার",
+  "image": "https://raw.githubusercontent.com/mizanurt1/mizan-software/main/images/hisab.png",
+  "type": "msi",                    msi | exe | zip | settings
+  "version": "1.0.0",
+  "url": "https://github.com/.../Mizan.Hisab.msi",
+  "sha256": "",
+  "reviewVideo": "https://youtu.be/...",
+  "driveLink": "https://drive.google.com/...",
+  "defenderExclusions": ["{installDir}"]
+}
+সফটওয়্যার লুকাতে: "enabled": false
+
+type "settings" = কোনো ইন্সটলার নেই, শুধু লিংক ও সেটিং (যেমন "Photoshop সমাধান")।
+
+ঘ) পোর্ট খোলা
+--------------
+"ports": [
+  { "port": 2577, "protocol": "TCP", "scope": "localsubnet",
+    "ruleName": "My Server", "urlReservation": true, "urlPath": "" }
+]
+scope: localsubnet = শুধু নিজের নেটওয়ার্ক (নিরাপদ), any = সব জায়গা থেকে।
+
+ঙ) কোন সফটওয়্যার ফায়ারওয়াল অনুমতি পাবে
+-----------------------------------------
+"firewallPrograms": [
+  { "path": "{installDir}\\Mizan Hisab.exe", "direction": "both" }
+]
+direction: in | out | both
+rule মুছতে: "removeFirewallRules": ["My Server"]   (এই নতুন ইন্সটলারের বানানো rule)
+
+চ) Defender স্ক্যান থেকে ফোল্ডার বাদ (যেমন Photoshop)
+------------------------------------------------------
+"defenderExclusions": [
+  "{installDir}",
+  "%ProgramFiles%\\Adobe\\Adobe Photoshop 2025"
+]
+আবার স্ক্যানে ফেরাতে: তালিকা থেকে সরিয়ে "removeDefenderExclusions" এ লিখুন।
+JSON এ \ চিহ্ন সবসময় দুইবার (\\) লিখতে হয়।
+নেওয়া হয় না: পুরো ড্রাইভ, Windows, পুরো Program Files, Temp, Downloads, পুরো Desktop/AppData, * চিহ্ন।
+
+সেটিং বদলালে পুরনো কাস্টমার কার্ডের "পোর্ট / ফায়ারওয়াল আবার সেট করুন" চাপবে।
+
+ছ) ইন্সটলার নিজেই আপডেট (ভবিষ্যতে দরকার হলে)
+---------------------------------------------
+"installer": { "version": "2.1.0", "url": "https://github.com/.../Installer.exe", "sha256": "..." }
+sha256 ছাড়া আপডেট হবে না।
+
+জ) নিরাপত্তা - খুব জরুরি
+--------------------------
+যে আপনার GitHub অ্যাকাউন্টে ঢুকতে পারবে, সে সব কাস্টমারের কম্পিউটারে ফাইল চালাতে পারবে।
+* GitHub এ অবশ্যই Two-factor authentication (2FA) চালু রাখুন।
+* অন্য কাউকে repo তে লেখার অনুমতি দেবেন না।

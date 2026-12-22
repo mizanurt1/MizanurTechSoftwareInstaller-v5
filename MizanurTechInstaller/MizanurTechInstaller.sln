@@ -1,0 +1,23 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MizanurTechInstaller", "MizanurTechInstaller.csproj", "{5B7C2E10-4D3A-4F6B-9C21-8E5A1D2F3B40}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MizanurTechPublisher", "..\MizanurTechPublisher\MizanurTechPublisher.csproj", "{8D1F4A22-6B7C-4E19-A5D3-2C9E7F10B6A4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5B7C2E10-4D3A-4F6B-9C21-8E5A1D2F3B40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B7C2E10-4D3A-4F6B-9C21-8E5A1D2F3B40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B7C2E10-4D3A-4F6B-9C21-8E5A1D2F3B40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B7C2E10-4D3A-4F6B-9C21-8E5A1D2F3B40}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D1F4A22-6B7C-4E19-A5D3-2C9E7F10B6A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D1F4A22-6B7C-4E19-A5D3-2C9E7F10B6A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D1F4A22-6B7C-4E19-A5D3-2C9E7F10B6A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D1F4A22-6B7C-4E19-A5D3-2C9E7F10B6A4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

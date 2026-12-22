@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f5f9; color: #111827; font-family: "Nirmala UI", "Hind Siliguri", system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+header { background: #102040; color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+header h1 { font-size: 18px; margin: 0; flex: 1; }
+section, details { background: #fff; border: 1px solid #dde2ec; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+summary { cursor: pointer; font-weight: 700; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+h3 { font-size: 14px; margin: 14px 0 6px; }
+label { display: block; font-size: 13px; margin-bottom: 8px; }
+input, select, textarea { width: 100%; padding: 8px; border: 1px solid #c5ccda; border-radius: 6px; font: inherit; margin-top: 2px; background: #fff; }
+label.check { display: flex; gap: 6px; align-items: center; }
+label.check input { width: auto; }
+button { border: 0; border-radius: 6px; padding: 8px 14px; font: inherit; background: #2563eb; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.green { background: #168750; }
+button.red { background: #b91c1c; }
+button.gray { background: #64748b; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 10px; }
+.row { border-left: 3px solid #c7d2fe; padding-left: 10px; margin-bottom: 10px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.message { white-space: pre-line; background: #fff3cd; border: 1px solid #f3d98b; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+.login { max-width: 340px; margin: 60px auto; }

@@ -1,0 +1,143 @@
+{
+  "banner": {
+    "title": "মিজানুর টেক",
+    "subtitle": "সফটওয়্যার ইন্সটলার",
+    "image": "logo.png",
+    "links": [
+      {
+        "text": "YouTube",
+        "url": "",
+        "color": "#CC0000"
+      },
+      {
+        "text": "Facebook",
+        "url": "",
+        "color": "#1877F2"
+      },
+      {
+        "text": "WhatsApp",
+        "url": "",
+        "color": "#128C4A"
+      },
+      {
+        "text": "ওয়েবসাইট",
+        "url": "",
+        "color": "#475569"
+      }
+    ]
+  },
+  "notice": "আগে ডাউনলোড করুন, তারপর ইন্সটল বাটনে ক্লিক করুন।",
+  "installer": {
+    "version": "2.1.0",
+    "url": "",
+    "sha256": ""
+  },
+  "software": [
+    {
+      "name": "Mizan Photo Editor",
+      "description": "",
+      "image": "photo_editor.png",
+      "type": "msi",
+      "version": "1.0.0",
+      "url": "https://github.com/mizanurt1/mizan-software/releases/download/photoeditor-v1.0.0/Mizan.Photo.Editor.msi",
+      "sha256": "",
+      "reviewVideo": "",
+      "driveLink": "",
+      "ports": [
+        {
+          "port": 2577,
+          "protocol": "TCP",
+          "scope": "localsubnet",
+          "ruleName": "Image Transfer Server For Mizan Photo Editor",
+          "urlReservation": true,
+          "urlPath": ""
+        }
+      ],
+      "defenderExclusions": [
+        "{installDir}"
+      ]
+    },
+    {
+      "name": "Mizan I Copy",
+      "description": "",
+      "image": "icopy.png",
+      "type": "msi",
+      "version": "1.0.0",
+      "url": "https://github.com/mizanurt1/mizan-software/releases/download/icopy-v1.0.0/Mizan.I.Copy.msi",
+      "sha256": "",
+      "reviewVideo": "",
+      "driveLink": "",
+      "ports": [
+        {
+          "port": 2578,
+          "protocol": "TCP",
+          "scope": "localsubnet",
+          "ruleName": "Image Transfer Server for Mizan I Copy",
+          "urlReservation": true,
+          "urlPath": "imageTransfer/"
+        }
+      ],
+      "defenderExclusions": [
+        "{installDir}"
+      ]
+    },
+    {
+      "name": "Mizan Doc Auto Filler",
+      "description": "",
+      "image": "doc_filler.png",
+      "type": "msi",
+      "version": "1.0.0",
+      "url": "https://github.com/mizanurt1/mizan-software/releases/download/docfiller-v1.0.0/Mizan.Doc.Auto.Filler.msi",
+      "sha256": "",
+      "reviewVideo": "",
+      "driveLink": "",
+      "defenderExclusions": [
+        "{installDir}"
+      ]
+    },
+    {
+      "name": "Mizan Voter Search",
+      "description": "",
+      "image": "voter_search.png",
+      "type": "msi",
+      "version": "1.0.0",
+      "url": "https://github.com/mizanurt1/mizan-software/releases/download/votersearch-v1.0.0/Mizan.Voter.Search.msi",
+      "sha256": "",
+      "reviewVideo": "",
+      "driveLink": "",
+      "launchAfterInstall": true,
+      "defenderExclusions": [
+        "{installDir}"
+      ]
+    },
+    {
+      "name": "Mizan Dokan",
+      "description": "",
+      "image": "dokan.png",
+      "type": "msi",
+      "version": "1.0.0",
+      "url": "https://github.com/mizanurt1/mizan-software/releases/download/Dokan-v1.0.0/Mizan.Dokan.App.msi",
+      "sha256": "",
+      "reviewVideo": "",
+      "driveLink": "",
+      "defenderExclusions": [
+        "{installDir}"
+      ]
+    },
+    {
+      "name": "MizanQuickSnapOCR",
+      "description": "",
+      "image": "quicksnap.png",
+      "type": "zip",
+      "version": "1.0.0",
+      "url": "https://github.com/mizanurt1/mizan-software/releases/download/quicksnap-v1.0.0/MizanQuickSnapOCR.zip",
+      "sha256": "",
+      "reviewVideo": "",
+      "driveLink": "",
+      "launchAfterInstall": true,
+      "defenderExclusions": [
+        "{installDir}"
+      ]
+    }
+  ]
+}
