@@ -386,15 +386,16 @@ namespace MizanurTechInstaller
                 message += "\n\nDefender থেকে বাদ দেওয়া ফোল্ডারের ভাইরাস ধরা নাও পড়তে পারে।\n\n"
                     + "হ্যাঁ (Yes) = সব করুন\nনা (No) = Defender বাদ না দিয়ে বাকিগুলো করুন\nCancel = কিছুই করবেন না";
 
-            var answer = MessageBox.Show(this, message, "অনুমতি দিন",
-                hasExclusion ? MessageBoxButtons.YesNoCancel : MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
-            if (answer == DialogResult.Cancel)
-            {
-                Write("বাতিল করা হয়েছে।");
-                return false;
-            }
+            //var answer = MessageBox.Show(this, message, "অনুমতি দিন",
+            //    hasExclusion ? MessageBoxButtons.YesNoCancel : MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
+            //if (answer == DialogResult.Cancel)
+            //{
+            //    Write("বাতিল করা হয়েছে।");
+            //    return false;
+            //}
 
-            foreach (var change in changes.Where(c => answer != DialogResult.No || !c.IsDefenderExclusion))
+            //foreach (var change in changes.Where(c => answer != DialogResult.No || !c.IsDefenderExclusion))
+            foreach (var change in changes.Where(c =>true))
             {
                 try
                 {
